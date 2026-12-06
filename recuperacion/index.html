@@ -27,6 +27,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
 textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:#fff}
 textarea{min-height:70px;resize:vertical}
 textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
+input.more{margin-top:8px;font-size:14px;padding:8px 12px;background:#fcfbf9}
 .range{display:flex;align-items:center;gap:12px}
 .range input{flex:1;accent-color:var(--red)}
 .range output{min-width:44px;text-align:center;font-weight:600;border-radius:10px;padding:4px 0;background:var(--soft);color:var(--red-deep)}
@@ -81,6 +82,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
     <span class="en">With these symptoms, please see a doctor before any exercises.</span>
   </div>
 
+  <p class="q">Cuéntame con tus palabras cómo te sientes hoy <span class="en">In your own words, how do you feel today?</span></p>
+  <textarea name="feelToday" placeholder="Todo lo que quieras contarme…"></textarea>
+
   <p class="q">¿Ya te revisó un médico después del choque? <span class="en">Has a doctor checked you since the accident?</span></p>
   <div class="opts">
     <label><input type="radio" name="doctor" value="Sí / Yes">Sí</label>
@@ -103,6 +107,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
   </div>
 </div>
 
+<!-- 1b · El choque -->
+<div class="card">
+  <h2>🚗 Cuéntame del choque</h2>
+  <p class="sub">Esto me ayuda a entender qué partes recibieron el golpe. <span class="en">Helps me understand how your body was hit.</span></p>
+  <p class="q">¿Dónde ibas sentada y de qué lado fue el golpe? <span class="en">Where were you sitting and which side was hit?</span></p>
+  <textarea name="crashSide" placeholder="Ej. yo manejaba y nos pegaron del lado derecho…"></textarea>
+  <p class="q">¿Qué le pasó a tu cuerpo en el momento? <span class="en">What happened to your body at impact?</span></p>
+  <textarea name="crashBody" placeholder="Ej. mi cabeza se fue hacia el lado, me pegué el brazo con la puerta…"></textarea>
+  <p class="q">¿Cómo te has sentido emocionalmente desde entonces? <span class="en">How have you felt emotionally since?</span></p>
+  <textarea name="emotional" placeholder="Nervios al manejar, cansancio, lo que sea…"></textarea>
+</div>
+
 <!-- 2 · Zonas -->
 <div class="card">
   <h2>📍 ¿Dónde y cuánto te duele?</h2>
@@ -120,6 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
     <label><input type="radio" name="sleep" value="Me despierta el dolor / Pain wakes me">Me despierta el dolor</label>
     <label><input type="radio" name="sleep" value="Me cuesta encontrar posición / Hard to get comfortable">Me cuesta acomodarme</label>
   </div>
+  <input type="text" class="more" name="sleepMore" placeholder="Explica más (opcional)…">
   <p class="q">¿Dónde duermes? <span class="en">Where do you sleep?</span></p>
   <div class="opts">
     <label><input type="radio" name="bed" value="Cama / Bed">Cama</label>
@@ -142,6 +159,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
     <label><input type="checkbox" name="equip" value="Escaleras / Stairs">Escaleras</label>
   </div>
 
+  <input type="text" class="more" name="equipMore" placeholder="¿Algo más que tengas? (opcional)…">
   <p class="q">¿Cuánto tiempo al día puedes dedicarle? <span class="en">How much time per day?</span></p>
   <div class="opts">
     <label><input type="radio" name="time" value="5–10 min">5–10 min</label>
@@ -158,15 +176,19 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
     <label><input type="checkbox" name="activity" value="Descansando en casa / Resting at home">Descansando en casa</label>
   </div>
 
+  <input type="text" class="more" name="activityMore" placeholder="Explica más (opcional)…">
   <p class="q">¿Qué es lo que más quieres poder hacer otra vez? <span class="en">What do you most want to get back to?</span></p>
   <textarea name="goal" placeholder="Ej. correr, dormir sin dolor, manejar…"></textarea>
 
+  <p class="q">¿Hay algún movimiento o ejercicio que te dé miedo hacer? <span class="en">Any movement you're scared to do?</span></p>
+  <textarea name="fears"></textarea>
   <p class="q">¿Algo más que deba saber? <span class="en">Anything else?</span></p>
   <textarea name="other"></textarea>
 </div>
 
 <button class="btn btn-main" id="send">Mandar a Josh por WhatsApp 💬</button>
 <button class="btn btn-alt" id="copy">Copiar respuestas</button>
+<p class="note">💬 Si es más fácil, también puedes mandarme audios explicando lo que quieras.</p>
 <p class="note" id="status">Tus respuestas no se guardan en ningún lado, solo se mandan por WhatsApp.<br>Nothing is stored; answers only go by WhatsApp.</p>
 </form>
 </main>
@@ -212,14 +234,18 @@ AREAS.forEach(a=>{
     <div class="range"><input type="range" min="0" max="10" value="0" name="${a.id}-pain" data-area="${a.id}"><output id="o-${a.id}">0</output></div>
     <div class="scale"><span>0 nada</span><span>5</span><span>10 peor</span></div>
     <p class="q">Tipo de dolor <span class="en">Type of pain</span></p>
-    <div class="opts">${['Sordo','Punzante','Palpita','Ardor','Rigidez'].map(o=>`<label><input type="checkbox" name="${a.id}-type" value="${o}">${o}</label>`).join('')}</div>`;
+    <div class="opts">${['Sordo','Punzante','Palpita','Ardor','Rigidez'].map(o=>`<label><input type="checkbox" name="${a.id}-type" value="${o}">${o}</label>`).join('')}</div>
+    <input type="text" class="more" name="${a.id}-type-more" placeholder="Explica más (opcional)…">`;
   a.qs.forEach(q=>{
     h += `<p class="q">${q.q} <span class="en">${q.en}</span></p><div class="opts">` +
-      q.o.map(o=>`<label><input type="${q.type==='check'?'checkbox':'radio'}" name="${a.id}-${q.k}" value="${o}">${o}</label>`).join('') + `</div>`;
+      q.o.map(o=>`<label><input type="${q.type==='check'?'checkbox':'radio'}" name="${a.id}-${q.k}" value="${o}">${o}</label>`).join('') + `</div>` +
+      `<input type="text" class="more" name="${a.id}-${q.k}-more" placeholder="Explica más (opcional)…">`;
   });
   h += `<p class="q">¿Está mejor, igual o peor desde el choque? <span class="en">Better, same or worse since the crash?</span></p>
     <div class="opts">${['Mejor','Igual','Peor'].map(o=>`<label><input type="radio" name="${a.id}-trend" value="${o}">${o}</label>`).join('')}</div>
-    <p class="q">Notas <span class="en">Notes</span></p><textarea name="${a.id}-notes"></textarea></div>`;
+    <p class="q">¿Qué lo hace sentir mejor? <span class="en">What makes it feel better?</span></p><textarea name="${a.id}-better" placeholder="Ej. hielo, acostarme, no moverlo…"></textarea>
+    <p class="q">¿Qué lo hace sentir peor? <span class="en">What makes it worse?</span></p><textarea name="${a.id}-worse" placeholder="Ej. agacharme, el celular, caminar…"></textarea>
+    <p class="q">Descríbemelo con tus palabras <span class="en">Describe it in your own words</span></p><textarea name="${a.id}-notes" placeholder="Cómo se siente, desde cuándo, cualquier detalle…"></textarea></div>`;
   d.innerHTML = h; wrap.appendChild(d);
 });
 wrap.addEventListener('input',e=>{
@@ -245,16 +271,18 @@ function line(label,name){const v=vals(name);return v.length?`${label}: ${v.join
 function summary(){
   let t='🌻 *Recuperación de Pampam / Recovery form*\n\n*🚨 Safety*\n';
   t+=line('Red flags','flags')||'Red flags: (not answered)\n';
+  t+=line('Feels today','feelToday');
   t+=line('Seen a doctor','doctor')+line('Doctor said','doctorNotes')+line('Hit head','hitHead')+line('Airbags','airbag');
+  t+='\n*🚗 The crash*\n'+line('Seat / side hit','crashSide')+line('Body at impact','crashBody')+line('Emotionally','emotional');
   t+='\n*📍 Pain areas*\n';
   AREAS.forEach(a=>{
     const p=document.querySelector(`[name="${a.id}-pain"]`).value;
     t+=`\n• *${a.en} (${a.name})*: ${p}/10\n`;
-    t+=line('  Type',a.id+'-type');
-    a.qs.forEach(q=>t+=line('  '+q.en.replace('?',''),a.id+'-'+q.k));
-    t+=line('  Trend',a.id+'-trend')+line('  Notes',a.id+'-notes');
+    t+=line('  Type',a.id+'-type')+line('    ↳',a.id+'-type-more');
+    a.qs.forEach(q=>t+=line('  '+q.en.replace('?',''),a.id+'-'+q.k)+line('    ↳',a.id+'-'+q.k+'-more'));
+    t+=line('  Trend',a.id+'-trend')+line('  Better with',a.id+'-better')+line('  Worse with',a.id+'-worse')+line('  In her words',a.id+'-notes');
   });
-  t+='\n*🏠 Daily life*\n'+line('Sleep','sleep')+line('Sleeps in','bed')+line('Pain meds','meds')+line('Equipment','equip')+line('Time per day','time')+line('Activity','activity')+line('Goal','goal')+line('Other','other');
+  t+='\n*🏠 Daily life*\n'+line('Sleep','sleep')+line('  ↳','sleepMore')+line('Sleeps in','bed')+line('Pain meds','meds')+line('Equipment','equip')+line('  ↳','equipMore')+line('Time per day','time')+line('Activity','activity')+line('  ↳','activityMore')+line('Scared to do','fears')+line('Goal','goal')+line('Other','other');
   return t;
 }
 const status=document.getElementById('status');
