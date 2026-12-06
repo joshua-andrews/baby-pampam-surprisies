@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperación de Baby Pampam 🌻</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e0122f;--red-deep:#8c0a1c;--black:#0a0a0b;--ink:#1d1d1f;--muted:#6b6b70;--line:#e7e2dc;--bg:#faf7f3;--card:#fff;--soft:#fdecee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.5}
+header{background:var(--black);color:#fff;text-align:center;padding:36px 16px 30px}
+header h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:44px;margin:0;line-height:1.1}
+header p{margin:10px auto 0;max-width:520px;color:#d8d8d8;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:19px;display:flex;gap:8px;align-items:center}
+.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+.en{color:var(--muted);font-size:12.5px;font-weight:400}
+.q{margin:16px 0 6px;font-weight:500}
+.q .en{display:block}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;cursor:pointer;background:#fff;user-select:none}
+.opts input{accent-color:var(--red);margin:0}
+.opts label:has(input:checked){border-color:var(--red);background:var(--soft)}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--red);outline-offset:1px}
+.range{display:flex;align-items:center;gap:12px}
+.range input{flex:1;accent-color:var(--red)}
+.range output{min-width:44px;text-align:center;font-weight:600;border-radius:10px;padding:4px 0;background:var(--soft);color:var(--red-deep)}
+.scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:2px}
+.alert{background:var(--soft);border:1px solid #f4b7c0;border-radius:14px;padding:14px;margin-top:14px;font-size:14.5px;display:none}
+.alert.show{display:block}
+.alert b{color:var(--red-deep)}
+details.area{border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fff}
+details.area summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+details.area summary::-webkit-details-marker{display:none}
+details.area summary::after{content:'+';font-size:22px;color:var(--red);font-weight:400}
+details.area[open] summary::after{content:'–'}
+details.area .body{padding:0 16px 16px}
+.badge{font-size:12px;font-weight:500;color:var(--red-deep);background:var(--soft);border-radius:999px;padding:2px 9px;margin-left:6px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;margin-top:12px}
+.btn-main{background:var(--red);color:#fff}
+.btn-main:active{background:var(--red-deep)}
+.btn-alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Te cuido, mi amor 🌻</h1>
+  <p>Contéstame esto para armarte un plan de ejercicios en casa mientras no puedes ir a fisio. No hay respuestas incorrectas.<br><span style="color:#9a9a9f;font-size:13px">Answer this so I can build you an at-home plan.</span></p>
+</header>
+
+<main>
+<form id="f" onsubmit="return false">
+
+<!-- 1 · Seguridad -->
+<div class="card">
+  <h2>🚨 Primero lo importante</h2>
+  <p class="sub">¿Tienes alguno de estos síntomas? <span class="en">Any of these right now?</span></p>
+  <div class="opts" id="flags">
+    <label><input type="checkbox" name="flags" value="Dolor de cabeza que empeora / Headache getting worse">Dolor de cabeza que empeora</label>
+    <label><input type="checkbox" name="flags" value="Vómito o náusea / Vomiting or nausea">Vómito o náusea</label>
+    <label><input type="checkbox" name="flags" value="Mareo o pérdida de equilibrio / Dizziness or balance problems">Mareo o falta de equilibrio</label>
+    <label><input type="checkbox" name="flags" value="Confusión, olvidos o mucho sueño / Confusion, memory gaps, very drowsy">Confusión, olvidos o mucho sueño</label>
+    <label><input type="checkbox" name="flags" value="Visión borrosa o doble / Blurry or double vision">Visión borrosa o doble</label>
+    <label><input type="checkbox" name="flags" value="Escucho menos o zumbido fuerte / Hearing loss or strong ringing">Escucho menos o zumbido fuerte</label>
+    <label><input type="checkbox" name="flags" value="Líquido o sangre del oído / Fluid or blood from ear">Líquido o sangre del oído</label>
+    <label><input type="checkbox" name="flags" value="Hormigueo, entumecimiento o debilidad en brazo o pierna / Numbness, tingling or weakness">Hormigueo o debilidad en brazo/pierna</label>
+    <label><input type="checkbox" name="flags" value="No puedo apoyar la pierna / Can't put weight on leg">No puedo apoyar la pierna</label>
+    <label><input type="checkbox" name="flags" value="Hinchazón que sigue creciendo / Swelling keeps growing">Hinchazón que sigue creciendo</label>
+    <label><input type="checkbox" name="flags" value="Dolor de pecho, abdomen o para respirar / Chest, belly or breathing pain">Dolor de pecho, abdomen o al respirar</label>
+    <label><input type="checkbox" name="flags" value="Ninguno / None" id="none">Ninguno ✅</label>
+  </div>
+  <div class="alert" id="flagAlert">
+    <b>Mi amor, con esto es mejor que te revise un médico antes de hacer ejercicios.</b> Después de un choque, dolor de cabeza y de oído con estos síntomas necesita revisión pronto (urgencias o tu doctor). Llena el resto igual y lo vemos juntos ❤️<br>
+    <span class="en">With these symptoms, please see a doctor before any exercises.</span>
+  </div>
+
+  <p class="q">¿Ya te revisó un médico después del choque? <span class="en">Has a doctor checked you since the accident?</span></p>
+  <div class="opts">
+    <label><input type="radio" name="doctor" value="Sí / Yes">Sí</label>
+    <label><input type="radio" name="doctor" value="No">No</label>
+    <label><input type="radio" name="doctor" value="Voy a ir / Planning to">Voy a ir</label>
+  </div>
+  <p class="q">¿Qué te dijo o qué te recetó? (radiografías, medicinas, reposo…) <span class="en">What did they say or prescribe?</span></p>
+  <textarea name="doctorNotes" placeholder="Ej. ibuprofeno cada 8 horas, sin fracturas…"></textarea>
+
+  <p class="q">¿Te pegaste en la cabeza durante el choque? <span class="en">Did you hit your head?</span></p>
+  <div class="opts">
+    <label><input type="radio" name="hitHead" value="Sí / Yes">Sí</label>
+    <label><input type="radio" name="hitHead" value="No">No</label>
+    <label><input type="radio" name="hitHead" value="No estoy segura / Not sure">No estoy segura</label>
+  </div>
+  <p class="q">¿Saltaron las bolsas de aire? <span class="en">Did the airbags go off?</span></p>
+  <div class="opts">
+    <label><input type="radio" name="airbag" value="Sí / Yes">Sí</label>
+    <label><input type="radio" name="airbag" value="No">No</label>
+  </div>
+</div>
+
+<!-- 2 · Zonas -->
+<div class="card">
+  <h2>📍 ¿Dónde y cuánto te duele?</h2>
+  <p class="sub">Toca cada zona. 0 = nada, 10 = el peor dolor. <span class="en">Tap each area. 0 = none, 10 = worst.</span></p>
+  <div id="areas"></div>
+</div>
+
+<!-- 3 · Día a día -->
+<div class="card">
+  <h2>🏠 Tu día a día</h2>
+
+  <p class="q">¿Cómo estás durmiendo? <span class="en">How are you sleeping?</span></p>
+  <div class="opts">
+    <label><input type="radio" name="sleep" value="Bien / Well">Bien</label>
+    <label><input type="radio" name="sleep" value="Me despierta el dolor / Pain wakes me">Me despierta el dolor</label>
+    <label><input type="radio" name="sleep" value="Me cuesta encontrar posición / Hard to get comfortable">Me cuesta acomodarme</label>
+  </div>
+  <p class="q">¿Dónde duermes? <span class="en">Where do you sleep?</span></p>
+  <div class="opts">
+    <label><input type="radio" name="bed" value="Cama / Bed">Cama</label>
+    <label><input type="radio" name="bed" value="Hamaca / Hammock">Hamaca</label>
+    <label><input type="radio" name="bed" value="Las dos / Both">Las dos</label>
+  </div>
+
+  <p class="q">¿Estás tomando algo para el dolor? <span class="en">Taking anything for pain?</span></p>
+  <input type="text" name="meds" placeholder="Nombre y cada cuánto">
+
+  <p class="q">¿Qué tienes en casa? <span class="en">What do you have at home?</span></p>
+  <div class="opts">
+    <label><input type="checkbox" name="equip" value="Hielo o bolsa fría / Ice">Hielo / bolsa fría</label>
+    <label><input type="checkbox" name="equip" value="Compresa caliente / Heat pack">Compresa caliente</label>
+    <label><input type="checkbox" name="equip" value="Toalla / Towel">Toalla</label>
+    <label><input type="checkbox" name="equip" value="Tapete o colchoneta / Mat">Tapete</label>
+    <label><input type="checkbox" name="equip" value="Silla firme / Sturdy chair">Silla firme</label>
+    <label><input type="checkbox" name="equip" value="Pelota / Ball">Pelota</label>
+    <label><input type="checkbox" name="equip" value="Ligas de ejercicio / Resistance bands">Ligas de ejercicio</label>
+    <label><input type="checkbox" name="equip" value="Escaleras / Stairs">Escaleras</label>
+  </div>
+
+  <p class="q">¿Cuánto tiempo al día puedes dedicarle? <span class="en">How much time per day?</span></p>
+  <div class="opts">
+    <label><input type="radio" name="time" value="5–10 min">5–10 min</label>
+    <label><input type="radio" name="time" value="10–20 min">10–20 min</label>
+    <label><input type="radio" name="time" value="20–30 min">20–30 min</label>
+    <label><input type="radio" name="time" value="2 ratitos al día / Twice a day">2 ratitos al día</label>
+  </div>
+
+  <p class="q">¿Estás yendo a la escuela o manejando? <span class="en">Going to school or driving?</span></p>
+  <div class="opts">
+    <label><input type="checkbox" name="activity" value="Escuela / School">Escuela</label>
+    <label><input type="checkbox" name="activity" value="Manejo carro / Driving">Manejo carro</label>
+    <label><input type="checkbox" name="activity" value="Moto / Scooter">Moto</label>
+    <label><input type="checkbox" name="activity" value="Descansando en casa / Resting at home">Descansando en casa</label>
+  </div>
+
+  <p class="q">¿Qué es lo que más quieres poder hacer otra vez? <span class="en">What do you most want to get back to?</span></p>
+  <textarea name="goal" placeholder="Ej. correr, dormir sin dolor, manejar…"></textarea>
+
+  <p class="q">¿Algo más que deba saber? <span class="en">Anything else?</span></p>
+  <textarea name="other"></textarea>
+</div>
+
+<button class="btn btn-main" id="send">Mandar a Josh por WhatsApp 💬</button>
+<button class="btn btn-alt" id="copy">Copiar respuestas</button>
+<p class="note" id="status">Tus respuestas no se guardan en ningún lado, solo se mandan por WhatsApp.<br>Nothing is stored; answers only go by WhatsApp.</p>
+</form>
+</main>
+<footer>Con amor, Baby Yoush ❤️</footer>
+
+<script>
+const AREAS = [
+  {id:'head', name:'Cabeza', en:'Head', icon:'🧠', qs:[
+    {k:'where', q:'¿En qué parte?', en:'Where exactly?', type:'check', o:['Frente','Atrás','Lados / sienes','Toda la cabeza']},
+    {k:'light', q:'¿Te molesta la luz, el ruido o las pantallas?', en:'Bothered by light, noise or screens?', type:'radio', o:['Sí','Un poco','No']},
+    {k:'focus', q:'¿Te cuesta concentrarte?', en:'Hard to concentrate?', type:'radio', o:['Sí','Un poco','No']}
+  ]},
+  {id:'ear', name:'Oído (adentro)', en:'Inner ear', icon:'👂', qs:[
+    {k:'side', q:'¿Cuál oído?', en:'Which ear?', type:'radio', o:['Izquierdo','Derecho','Los dos']},
+    {k:'feel', q:'¿Qué sientes?', en:'What do you feel?', type:'check', o:['Dolor','Presión / tapado','Zumbido','Escucho menos','Mareo']}
+  ]},
+  {id:'neck', name:'Cuello', en:'Neck', icon:'🦒', qs:[
+    {k:'turn', q:'¿Puedes voltear la cabeza a los dos lados?', en:'Can you turn your head both ways?', type:'radio', o:['Sí, normal','Sí, pero duele','Casi no']},
+    {k:'nod', q:'¿Puedes ver hacia abajo y hacia arriba?', en:'Look down and up?', type:'radio', o:['Sí, normal','Sí, pero duele','Casi no']},
+    {k:'spread', q:'¿El dolor baja a los hombros o al brazo?', en:'Does pain spread to shoulders or arm?', type:'radio', o:['No','Hombros','Brazo']}
+  ]},
+  {id:'hip', name:'Cadera', en:'Hip', icon:'🦴', qs:[
+    {k:'side', q:'¿Qué lado?', en:'Which side?', type:'radio', o:['Izquierda','Derecha','Los dos']},
+    {k:'when', q:'¿Cuándo duele más?', en:'When does it hurt most?', type:'check', o:['Caminando','Sentada mucho rato','Acostada de lado','Al pararme']}
+  ]},
+  {id:'knee', name:'Rodilla', en:'Knee', icon:'🦵', qs:[
+    {k:'side', q:'¿Qué rodilla?', en:'Which knee?', type:'radio', o:['Izquierda','Derecha','Las dos']},
+    {k:'move', q:'¿Puedes doblarla y estirarla completa?', en:'Fully bend and straighten?', type:'radio', o:['Sí','Con dolor','No']},
+    {k:'signs', q:'¿Tienes…?', en:'Do you have…', type:'check', o:['Hinchazón','Moretón','Se traba o truena','Se siente inestable','Duele en escaleras']}
+  ]},
+  {id:'arm', name:'Brazo derecho', en:'Right arm', icon:'💪', qs:[
+    {k:'where', q:'¿Dónde están los moretones o el dolor?', en:'Where are the bruises/pain?', type:'check', o:['Hombro','Arriba del codo','Codo','Antebrazo','Muñeca / mano']},
+    {k:'lift', q:'¿Puedes subir el brazo arriba de la cabeza?', en:'Lift arm overhead?', type:'radio', o:['Sí','Con dolor','No']},
+    {k:'grip', q:'¿Puedes agarrar cosas con fuerza?', en:'Grip things firmly?', type:'radio', o:['Sí','Menos fuerza','No']}
+  ]}
+];
+
+const wrap = document.getElementById('areas');
+AREAS.forEach(a=>{
+  const d = document.createElement('details'); d.className='area'; d.id='a-'+a.id;
+  let h = `<summary><span>${a.icon} ${a.name} <span class="en">${a.en}</span><span class="badge" id="b-${a.id}"></span></span></summary><div class="body">
+    <p class="q">Dolor ahorita <span class="en">Pain right now</span></p>
+    <div class="range"><input type="range" min="0" max="10" value="0" name="${a.id}-pain" data-area="${a.id}"><output id="o-${a.id}">0</output></div>
+    <div class="scale"><span>0 nada</span><span>5</span><span>10 peor</span></div>
+    <p class="q">Tipo de dolor <span class="en">Type of pain</span></p>
+    <div class="opts">${['Sordo','Punzante','Palpita','Ardor','Rigidez'].map(o=>`<label><input type="checkbox" name="${a.id}-type" value="${o}">${o}</label>`).join('')}</div>`;
+  a.qs.forEach(q=>{
+    h += `<p class="q">${q.q} <span class="en">${q.en}</span></p><div class="opts">` +
+      q.o.map(o=>`<label><input type="${q.type==='check'?'checkbox':'radio'}" name="${a.id}-${q.k}" value="${o}">${o}</label>`).join('') + `</div>`;
+  });
+  h += `<p class="q">¿Está mejor, igual o peor desde el choque? <span class="en">Better, same or worse since the crash?</span></p>
+    <div class="opts">${['Mejor','Igual','Peor'].map(o=>`<label><input type="radio" name="${a.id}-trend" value="${o}">${o}</label>`).join('')}</div>
+    <p class="q">Notas <span class="en">Notes</span></p><textarea name="${a.id}-notes"></textarea></div>`;
+  d.innerHTML = h; wrap.appendChild(d);
+});
+wrap.addEventListener('input',e=>{
+  if(e.target.type==='range'){
+    const id=e.target.dataset.area, v=e.target.value;
+    document.getElementById('o-'+id).textContent=v;
+    document.getElementById('b-'+id).textContent = v>0 ? v+'/10' : '';
+  }
+});
+
+// red flags
+const flagBox=document.getElementById('flags'), none=document.getElementById('none');
+flagBox.addEventListener('change',e=>{
+  if(e.target===none && none.checked) flagBox.querySelectorAll('input').forEach(i=>{if(i!==none)i.checked=false});
+  else if(e.target!==none && e.target.checked) none.checked=false;
+  const any=[...flagBox.querySelectorAll('input:checked')].some(i=>i!==none);
+  document.getElementById('flagAlert').classList.toggle('show',any);
+});
+
+function vals(name){return [...document.querySelectorAll(`[name="${name}"]`)].filter(i=>(i.type==='checkbox'||i.type==='radio')?i.checked:i.value.trim()).map(i=>i.value.trim())}
+function line(label,name){const v=vals(name);return v.length?`${label}: ${v.join(', ')}\n`:''}
+
+function summary(){
+  let t='🌻 *Recuperación de Pampam / Recovery form*\n\n*🚨 Safety*\n';
+  t+=line('Red flags','flags')||'Red flags: (not answered)\n';
+  t+=line('Seen a doctor','doctor')+line('Doctor said','doctorNotes')+line('Hit head','hitHead')+line('Airbags','airbag');
+  t+='\n*📍 Pain areas*\n';
+  AREAS.forEach(a=>{
+    const p=document.querySelector(`[name="${a.id}-pain"]`).value;
+    t+=`\n• *${a.en} (${a.name})*: ${p}/10\n`;
+    t+=line('  Type',a.id+'-type');
+    a.qs.forEach(q=>t+=line('  '+q.en.replace('?',''),a.id+'-'+q.k));
+    t+=line('  Trend',a.id+'-trend')+line('  Notes',a.id+'-notes');
+  });
+  t+='\n*🏠 Daily life*\n'+line('Sleep','sleep')+line('Sleeps in','bed')+line('Pain meds','meds')+line('Equipment','equip')+line('Time per day','time')+line('Activity','activity')+line('Goal','goal')+line('Other','other');
+  return t;
+}
+const status=document.getElementById('status');
+document.getElementById('send').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(summary())};
+document.getElementById('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(summary());status.textContent='¡Copiado! Pégalo en el chat con Josh ❤️'}
+  catch(e){status.textContent='No se pudo copiar, usa el botón de WhatsApp'}
+};
+</script>
+</body>
+</html>
