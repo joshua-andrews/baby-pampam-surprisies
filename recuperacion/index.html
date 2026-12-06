@@ -17,7 +17,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:16px 0}
 .card h2{margin:0 0 4px;font-size:19px;display:flex;gap:8px;align-items:center}
 .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
-.en{color:var(--muted);font-size:12.5px;font-weight:400}
+.en{display:none}
 .q{margin:16px 0 6px;font-weight:500}
 .q .en{display:block}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
@@ -53,7 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
 <body>
 <header>
   <h1>Te cuido, mi amor 🌻</h1>
-  <p>Contéstame esto para armarte un plan de ejercicios en casa mientras no puedes ir a fisio. No hay respuestas incorrectas.<br><span style="color:#9a9a9f;font-size:13px">Answer this so I can build you an at-home plan.</span></p>
+  <p>Contéstame esto para armarte un plan de ejercicios en casa mientras no puedes ir a fisio. No hay respuestas incorrectas.</p>
 </header>
 
 <main>
@@ -189,7 +189,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-bottom:30px}
 <button class="btn btn-main" id="send">Mandar a Josh por WhatsApp 💬</button>
 <button class="btn btn-alt" id="copy">Copiar respuestas</button>
 <p class="note">💬 Si es más fácil, también puedes mandarme audios explicando lo que quieras.</p>
-<p class="note" id="status">Tus respuestas no se guardan en ningún lado, solo se mandan por WhatsApp.<br>Nothing is stored; answers only go by WhatsApp.</p>
+<p class="note" id="status">Tus respuestas no se guardan en ningún lado, solo se mandan por WhatsApp.</p>
 </form>
 </main>
 <footer>Con amor, Baby Yoush ❤️</footer>
@@ -269,20 +269,20 @@ function vals(name){return [...document.querySelectorAll(`[name="${name}"]`)].fi
 function line(label,name){const v=vals(name);return v.length?`${label}: ${v.join(', ')}\n`:''}
 
 function summary(){
-  let t='🌻 *Recuperación de Pampam / Recovery form*\n\n*🚨 Safety*\n';
-  t+=line('Red flags','flags')||'Red flags: (not answered)\n';
-  t+=line('Feels today','feelToday');
-  t+=line('Seen a doctor','doctor')+line('Doctor said','doctorNotes')+line('Hit head','hitHead')+line('Airbags','airbag');
-  t+='\n*🚗 The crash*\n'+line('Seat / side hit','crashSide')+line('Body at impact','crashBody')+line('Emotionally','emotional');
-  t+='\n*📍 Pain areas*\n';
+  let t='🌻 *Recuperación de Pampam*\n\n*🚨 Seguridad (Safety)*\n';
+  t+=line('Señales de alerta (Red flags)','flags')||'Señales de alerta: (sin responder)\n';
+  t+=line('Cómo me siento hoy (Feels today)','feelToday');
+  t+=line('Me revisó un médico (Seen doctor)','doctor')+line('Lo que dijo el médico (Doctor said)','doctorNotes')+line('Me pegué en la cabeza (Hit head)','hitHead')+line('Bolsas de aire (Airbags)','airbag');
+  t+='\n*🚗 El choque (The crash)*\n'+line('Asiento / lado del golpe (Side hit)','crashSide')+line('Mi cuerpo en el golpe (Body at impact)','crashBody')+line('Emocionalmente (Emotionally)','emotional');
+  t+='\n*📍 Zonas de dolor (Pain areas)*\n';
   AREAS.forEach(a=>{
     const p=document.querySelector(`[name="${a.id}-pain"]`).value;
-    t+=`\n• *${a.en} (${a.name})*: ${p}/10\n`;
-    t+=line('  Type',a.id+'-type')+line('    ↳',a.id+'-type-more');
-    a.qs.forEach(q=>t+=line('  '+q.en.replace('?',''),a.id+'-'+q.k)+line('    ↳',a.id+'-'+q.k+'-more'));
-    t+=line('  Trend',a.id+'-trend')+line('  Better with',a.id+'-better')+line('  Worse with',a.id+'-worse')+line('  In her words',a.id+'-notes');
+    t+=`\n• *${a.name} (${a.en})*: ${p}/10\n`;
+    t+=line('  Tipo de dolor (Type)',a.id+'-type')+line('    ↳',a.id+'-type-more');
+    a.qs.forEach(q=>t+=line('  '+q.q.replace(/[¿?]/g,''),a.id+'-'+q.k)+line('    ↳',a.id+'-'+q.k+'-more'));
+    t+=line('  Desde el choque (Trend)',a.id+'-trend')+line('  Mejora con (Better with)',a.id+'-better')+line('  Empeora con (Worse with)',a.id+'-worse')+line('  En mis palabras (Her words)',a.id+'-notes');
   });
-  t+='\n*🏠 Daily life*\n'+line('Sleep','sleep')+line('  ↳','sleepMore')+line('Sleeps in','bed')+line('Pain meds','meds')+line('Equipment','equip')+line('  ↳','equipMore')+line('Time per day','time')+line('Activity','activity')+line('  ↳','activityMore')+line('Scared to do','fears')+line('Goal','goal')+line('Other','other');
+  t+='\n*🏠 Mi día a día (Daily life)*\n'+line('Sueño (Sleep)','sleep')+line('  ↳','sleepMore')+line('Duermo en (Sleeps in)','bed')+line('Medicinas (Meds)','meds')+line('Tengo en casa (Equipment)','equip')+line('  ↳','equipMore')+line('Tiempo al día (Time/day)','time')+line('Actividad (Activity)','activity')+line('  ↳','activityMore')+line('Me da miedo (Scared to do)','fears')+line('Mi meta (Goal)','goal')+line('Otro (Other)','other');
   return t;
 }
 const status=document.getElementById('status');
